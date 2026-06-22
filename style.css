@@ -1,0 +1,263 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f7f6;
+    color: #333333;
+}
+
+
+/* 3. Header & Navigation Styles */
+header {
+    background-color: #ffffff; /* خلفية بيضاء للشريط */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* ظل خفيف أسفل الشريط لإعطاء عمق */
+    position: fixed; /* تثبيت الشريط في أعلى الشاشة أثناء النزول */
+    top: 0;
+    left: 0;
+    width: 100%; /* ليأخذ كامل عرض الشاشة */
+    z-index: 1000; /* لضمان بقائه فوق كل العناصر الأخرى */
+}
+
+nav {
+    display: flex;
+    justify-content: space-between; /* دفع الاسم لأقصى اليسار والروابط لأقصى اليمين */
+    align-items: center; /* محاذاة العناصر عمودياً في المنتصف */
+    padding: 20px 10%; /* مسافة داخلية: 20 بكسل فوق وتحت، و 10% من عرض الشاشة يمين ويسار */
+}
+
+nav a {
+    text-decoration: none; /* إلغاء الخط الأزرق الافتراضي تحت الروابط */
+    color: #333333;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex; /* تحويل القائمة إلى Flexbox أيضاً لترتيب الروابط بجانب بعضها */
+    list-style: none; /* إلغاء النقط السوداء الافتراضية للقائمة */
+}
+
+nav ul li {
+    margin-left: 20px; /* مسافة فاصلة بين كل رابط ورابط */
+}
+
+nav ul li a {
+    font-weight: 500;
+    transition: color 0.3s ease; /* جعل حركة تغيير اللون ناعمة عند مرور الماوس */
+}
+
+nav ul li a:hover {
+    color: #007acc; /* تغيير اللون إلى الأزرق الاحترافي عند مرور الماوس */
+}
+
+/* 4. Hero Section Styles */
+#hero {
+    min-height: 100vh; /* ليأخذ القسم طول الشاشة كاملة 100% من الـ Viewport Height */
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); /* خلفية متدرجة احترافية من الأزرق الداكن للفاتح */
+    color: #ffffff; /* تحويل لون كافة النصوص داخل القسم للأبيض ليظهر بوضوح فوق الخلفية الداكنة */
+    
+    /* استخدام الفليكس بوكس للمحاذاة التامة */
+    display: flex;
+    flex-direction: column; /* جعل العناصر تترتب تحت بعضها (عمودياً) بدلاً من بجانب بعضها */
+    justify-content: center; /* محاذاة العناصر عمودياً في منتصف الشاشة */
+    align-items: center; /* محاذاة العناصر أفقياً في منتصف الشاشة */
+    
+    text-align: center; /* جعل النصوص في منتصف الأسطر */
+    padding: 0 20px; /* هوامش داخلية جانبية لحماية النصوص من الالتصاق بالحواف في الشاشات الصغيرة */
+    padding-top: 80px; /* حل مشكلة الاختفاء: إعطاء مسافة علوية تساوي حجم الـ Navbar تقريباً لكي لا يدخل تحته */
+}
+
+#hero h1 {
+    font-size: 3.5rem; /* حجم خط كبير جداً ومميز للاسم */
+    margin-bottom: 10px; /* مسافة فاصلة بين الاسم والعنوان الوظيفي تحته */
+    letter-spacing: 1px; /* توسيع بسيط بين الحروف الإنكليزية لإعطاء مظهر عصري */
+}
+
+#hero h3 {
+    font-size: 1.8rem;
+    color: #e0e0e0; /* لون رمادي فاتح جداً للتمييز الهرمي بين الاسم والعنوان */
+    margin-bottom: 25px;
+    font-weight: 400;
+}
+
+#hero p {
+    font-size: 1.1rem;
+    max-width: 600px; /* تحديد أقصى عرض للفقرة لكي لا تمتد بشكل طويل ومزعج للعين، بل تنزل لسطر جديد تلقائياً */
+    margin-bottom: 35px;
+    line-height: 1.8;
+    color: #f0f0f0;
+}
+
+#hero a {
+    display: inline-block; /* ليسمح لنا بإعطاء الزر مساحات داخلية (Padding) بشكل صحيح */
+    background-color: #007acc; /* لون الزر الأزرق الاحترافي */
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 30px; /* مسافة داخلية: 12 بكسل فوق وتحت، و 30 بكسل يمين ويسار ليصبح كالأزرار الحقيقية */
+    border-radius: 25px; /* جعل حواف الزر دائرية ناعمة */
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* ظل تحت الزر لإعطائه مظهراً طافياً بارزاً */
+    transition: all 0.3s ease; /* جعل أي تأثير حركي يحدث بسلاسة */
+}
+
+#hero a:hover {
+    background-color: #005999; /* تغميق لون الزر قليلاً عند مرور الماوس */
+    transform: translateY(-3px); /* حركة سحرية: رفع الزر للأعلى بمقدار 3 بكسل عند الـ Hover ليعطي شعوراً بالتفاعل */
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3); /* زيادة حدة الظل عند الـ Hover ليتناسب مع الارتفاع */
+}
+
+
+/* 5. Skills Section Styles */
+#skills {
+    padding: 80px 10%; /* مسافة علوية وسفلية 80 بكسل، وهوامش جانبية 10% */
+    background-color: #ffffff; /* خلفية بيضاء ليفصل بصرياً عن قسم الـ Hero الأزرق */
+    text-align: center;
+}
+
+#skills h2 {
+    font-size: 2.3rem;
+    color: #1e3c72; /* لون عنوان أزرق متناسق مع هوية الموقع */
+    margin-bottom: 40px;
+    position: relative;
+}
+
+#skills ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap; /* خطيرة جداً: تسمح للعناصر بالنزول لسطر جديد إذا انتهت مساحة الشاشة */
+    justify-content: center;
+    gap: 15px; /* مسافة موحدة وثابتة بين كل عنصر وعنصر */
+}
+
+#skills ul li {
+    background-color: #f4f7f6; /* خلفية رمادية خفيفة لكل مهارة */
+    color: #333333;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 1rem;
+    border: 1px solid #e0e0e0; /* إطار خفيف جداً يحدد المهارة */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* 6. Projects Section Styles */
+#projects {
+    padding: 80px 10%;
+    background-color: #f4f7f6; /* العودة للون الرمادي الفاتح لتمييز القسم */
+    text-align: center;
+}
+
+#projects h2 {
+    font-size: 2.3rem;
+    color: #1e3c72;
+    margin-bottom: 40px;
+}
+
+/* حاوية الكروت الكبرى */
+#projects .projects-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px; /* مسافة 30 بكسل بين كروت المشاريع */
+}
+
+/* تصميم كرت المشروع المفرد */
+.project-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    padding: 25px;
+    width: 300px; /* تحديد عرض ثابت لكل كرت مشروع */
+    text-align: left; /* جعل نصوص المشاريع تبدأ من اليسار لأنها بالإنكليزية */
+    display: flex;
+    flex-direction: column; /* ترتيب محتويات الكرت عمودياً */
+    justify-content: space-between; /* توزيع المحتوى بحيث يدفع الرابط دائماً للأسفل */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px); /* رفع الكرت قليلاً عند تمرير الماوس */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1); /* زيادة قوة الظل لإعطاء إيحاء بالبروز */
+}
+
+.project-card h3 {
+    font-size: 1.4rem;
+    color: #2a5298;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    font-size: 0.95rem;
+    color: #666666;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+/* تنسيق رابط عرض الكود داخل كرت المشروع */
+.project-card a {
+    display: inline-block;
+    text-align: center;
+    background-color: #2a5298; /* لون أزرق متناسق مع هوية الكرت */
+    color: #ffffff; /* لون النص أبيض */
+    text-decoration: none; /* إلغاء الخط السفلي الافتراضي */
+    padding: 10px 20px; /* مسافة داخلية لمنحه مظهر الزر */
+    border-radius: 5px; /* حواف دائرية خفيفة */
+    font-weight: 500;
+    margin-top: auto; /* دفع الزر دائماً لأسفل الكرت حتى لو اختلفت أطوال النصوص */
+    transition: background-color 0.3s ease;
+}
+
+/* تأثير حركة الماوس على زر المشروع */
+.project-card a:hover {
+    background-color: #1e3c72; /* تغميق اللون قليلاً عند تمرير الماوس */
+}
+
+/* 7. Footer & Contact Section Styles */
+footer {
+    background-color: #1e3c72; /* خلفية زرقاء داكنة متطابقة مع هوية الـ Hero */
+    color: #ffffff; /* تلوين النصوص بالأبيض */
+    padding: 60px 10%;
+    text-align: center;
+}
+
+footer h2 {
+    font-size: 2.3rem;
+    margin-bottom: 20px;
+}
+
+footer p {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 20px auto; /* تجميع الفقرة في المنتصف وإعطاؤها هامشاً سفلياً */
+    color: #e0e0e0;
+}
+
+/* تنسيق رابط البريد الإلكتروني داخل الفوتر */
+footer a {
+    color: #00a8ff; /* لون أزرق سماوي مضيء ليظهر بوضوح فوق الخلفية الداكنة */
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: #ffffff; /* يتحول للأبيض الساطع عند تمرير الماوس */
+    text-decoration: underline; /* إضافة خط تحت الإيميل عند الـ Hover لزيادة وضوح التفاعل */
+}
+
+/* تنسيق سطر الحقوق الصغير */
+footer p:last-of-type {
+    font-size: 0.9rem;
+    color: #a0a0a0;
+    margin-top: 40px;
+    margin-bottom: 0;
+}
+
+/* 8. The Magic Scroll Touch */
+html {
+    scroll-behavior: smooth; /* جعل الانتقال بين الأقسام ناعماً وانسيابياً */
+    scroll-padding-top: 80px; /* إخبار المتصفح بأن يترك مسافة علوية عند النزول لأي قسم لكي لا يختفي العنوان تحت الـ Navbar الثابت */
+}
